@@ -61,4 +61,44 @@ Private is an access modofier that enables fields and methods to be only accessi
 studentId is public and readonly because it is required to be accessed in another class but not meant to be changed once set. Also, scores is private in order not to provide direct access to the score field outside the class, so that no student can manually alter their score outside the class. 
 
 ---
+Question 2: Inheritance – Campus Shop Products
 
+### How to Run
+
+cd q2-inheritance
+php index.php
+```text
+[
+Program Output
+
+=== Product summaries ===
+Jasmine Rice 5kg (FD-001) -GHS 120.00 | Expires: 2027-06-30
+Fresh Milk 1L (FD-002) -GHS 15.50 | Expires: 2026-12-20
+Bluetooth Speaker (EL-001) -GHS 250.00 | Warranty: 12 months
+
+Smartphone Pro (PH-001) -GHS 1200.00 | Warranty: 24 months | Storage Capacity: 128 GB
+
+=== Expiry check (Today's date is 2027-01-04) ===
+
+Jasmine Rice expired? false
+Fresh Milk expired? true
+
+=== Discount on the phone ===
+Smartphone Pro (PH-001) -GHS 1080.00 | Warranty: 24 months | Storage Capacity: 128 GB
+
+=== Inheritance checks ===
+Is SmartPhone a Product? true
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product]
+```
+### Explanation
+
+Why can SmartPhone access $this->name but not $this->sku?
+
+[SmartPhone can access  $this->name but not $this->sku because $this->name is a protected property meaning it can be used by the class that declared it and by classes that extend it.
+On the other side, $this->sku is a private field which means that it can not be accessed outside the class that declared it and it's subclasses.]
+### Why does overriding getSku() in FoodItem produce an error?
+
+[ERROR:Fatal error: Cannot override final method Product::getsku()
+**Explanation**
+The error appears because getSku() is declared final in the Product class meaning subclasses cannot change the implementation.I tried  adding a getSku() method to FoodItem, and PHP refused to allow it.]
