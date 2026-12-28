@@ -135,3 +135,52 @@ How does checkout() produce different results for different payment objects with
 What would you add to support a gift voucher, and what would you leave unchanged?
 
 [To support a new payment method such as a gift voucher, I would create a new `GiftVoucher` class that implements the `PaymentMethod` interface. I would then define its own `getName()` and `getFee()` methods and add an instance of the class to the payment methods array. I would not need to modify the existing `checkout()` function because it already accepts any payment object that follows the `PaymentMethod` interface.]
+
+### Question 4: Abstraction – Report Exporters
+How to Run
+
+cd q4-abstraction
+php index.php
+
+Program Output
+
+[
+=== CSV export ===
+
+student,course,score
+Ama Mensah,DCIT 201,85
+Kwame Asante,DCIT 201,72.5
+Quaye Ebenezer,DCIT 201,58
+
+Records: 3 | Generated on 2027-01-01
+
+=== Markdown export ===
+# Lab Scores
+
+| student | course | score |
+| --- | --- | --- |
+| Ama Mensah | DCIT 201 | 85 |
+| Kwame Asante | DCIT 201 | 72.5 |
+| Quaye Ebenezer | DCIT 201 | 58 |
+
+Records: 3 | Generated on 2027-01-01
+
+=== Saving files ===
+Saved: output/lab_scores.csv
+Saved: output/lab_scores.md
+
+=== Abstract class check ===
+Rejected: Cannot instantiate abstract class ReportExporter]
+
+Explanation
+
+Why is export() final while formatHeader() and formatRow() are abstract?
+
+[The `export()` method is declared as final because it controls the main steps involved in generating a report. These steps should remain the same for all report exporters: building the header, formatting the rows and adding the footer. Making it final prevents child classes from overriding this process. On the other hand, `formatHeader()` and `formatRow()` are abstract because different exporters format their reports differently. For example, CsvExporter uses commas to separate values, while MarkdownExporter arranges the data in a Markdown table. Therefore, each child class must provide its own implementation of these methods.]
+
+Compare the roles of the interface, abstract class and trait.
+
+[The interface, abstract class and trait are not the same but they serve different purposes. The `Exportable` interface acts as a contract by specifying the methods that every report exporter must implement. The abstract class `ReportExporter` provides shared properties and methods for generating reports, while also requiring its child classes to define their own formatting methods. The `Timestampable` trait provides a reusable `stamp()` method for adding the report generation date. Therefore, the interface defines what a class must provide, the abstract class provides a common foundation, and the trait provides reusable functionality.]
+
+AI Tool Declaration
+[I used ChatGPT and Claude as a learning assistant to explain programming concepts, clarify assignment requirements and help me understand and troubleshoot errors. The php code was written by me.]
